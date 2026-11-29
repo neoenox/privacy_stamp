@@ -80,11 +80,11 @@ class TextDetectionResult {
 
   factory TextDetectionResult.fromRegions(List<RecognizedTextRegion> regions) =>
       TextDetectionResult(
-    regions: List.unmodifiable(regions),
-    outcome: regions.isEmpty
-        ? DetectionOutcome.empty
-        : DetectionOutcome.success,
-  );
+        regions: List.unmodifiable(regions),
+        outcome: regions.isEmpty
+            ? DetectionOutcome.empty
+            : DetectionOutcome.success,
+      );
 
   factory TextDetectionResult.empty() =>
       const TextDetectionResult(outcome: DetectionOutcome.empty);
