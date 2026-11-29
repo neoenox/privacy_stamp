@@ -55,7 +55,7 @@ void main() {
         expect(service.lastSummary!.text.isException, isTrue);
         expect(service.lastSummary!.hasAnyException, isTrue);
         expect(service.lastSummary!.text.error, 'text detection failed');
-        },
+      },
     );
 
     test('genuine empty OCR result is not an exception', () async {
@@ -79,7 +79,7 @@ void main() {
           anyOf(DetectionOutcome.exception, DetectionOutcome.unsupported),
         );
         expect(result.regions, isEmpty);
-        },
+      },
     );
 
     test('NoopTextDetector returns a genuine empty result', () async {
