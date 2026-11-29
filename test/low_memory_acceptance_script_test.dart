@@ -4,12 +4,10 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('reuses the prebuilt integration-test APK for emulator acceptance', () {
-    final script = File(
-      '.github/scripts/run-low-memory-acceptance.sh',
-    ).readAsStringSync();
-    final workflow = File(
-      '.github/workflows/local-acceptance-scripts.yml',
-    ).readAsStringSync();
+    final script = File('.github/scripts/run-low-memory-acceptance.sh')
+        .readAsStringSync();
+    final workflow = File('.github/workflows/local-acceptance-scripts.yml')
+        .readAsStringSync();
 
     expect(script, contains('flutter drive'));
     expect(script, contains('--no-pub'));
@@ -73,15 +71,12 @@ void main() {
   test(
     'recovers bounded transient ADB transport failures without weakening AVD',
     () {
-      final script = File(
-        '.github/scripts/run-low-memory-acceptance.sh',
-      ).readAsStringSync();
-      final ciWrapper = File(
-        '.github/scripts/run-low-memory-acceptance-ci.sh',
-      ).readAsStringSync();
-      final workflow = File(
-        '.github/workflows/local-acceptance-scripts.yml',
-      ).readAsStringSync();
+      final script = File('.github/scripts/run-low-memory-acceptance.sh')
+          .readAsStringSync();
+      final ciWrapper = File('.github/scripts/run-low-memory-acceptance-ci.sh')
+          .readAsStringSync();
+      final workflow = File('.github/workflows/local-acceptance-scripts.yml')
+          .readAsStringSync();
 
       expect(script, contains('install_apk_with_retry'));
       expect(script, contains('for attempt in 1 2 3'));
@@ -173,9 +168,8 @@ void main() {
   );
 
   test('disables DDS for flutter drive on the low-memory Android emulator', () {
-    final ciWrapper = File(
-      '.github/scripts/run-low-memory-acceptance-ci.sh',
-    ).readAsStringSync();
+    final ciWrapper = File('.github/scripts/run-low-memory-acceptance-ci.sh')
+        .readAsStringSync();
 
     expect(ciWrapper, contains(r'real_flutter="$(command -v flutter)"'));
     expect(ciWrapper, contains(r'if [[ "${1:-}" == "drive" ]]'));
@@ -184,9 +178,8 @@ void main() {
   });
 
   test('does not contend with flutter drive while VM service starts', () {
-    final script = File(
-      '.github/scripts/run-low-memory-acceptance.sh',
-    ).readAsStringSync();
+    final script = File('.github/scripts/run-low-memory-acceptance.sh')
+        .readAsStringSync();
 
     expect(
       script,
