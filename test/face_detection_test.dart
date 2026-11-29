@@ -238,7 +238,7 @@ void main() {
         expect(controller.automaticCount, 1);
         expect(controller.lastDetectionSummary!.hasTextException, isTrue);
         expect(controller.lastDetectionSummary!.hasAnyFailure, isTrue);
-        },
+      },
     );
 
     test('detectionFailed when detector throws', () async {
