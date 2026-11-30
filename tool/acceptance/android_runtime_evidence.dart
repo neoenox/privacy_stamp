@@ -98,12 +98,19 @@ AcceptanceMemorySample parseDumpsysMeminfo(String text, {int? expectedPid}) {
 }
 
 (String, int, int?)? _parseSummaryLine(String line) {
-  final match = RegExp(r'^(Java Heap|Native Heap|TOTAL):?\s+(.+)
+  final match = RegExp(r'^(Java Heap|Native Heap|TOTAL):?\s+(.+)$')
+      .firstMatch(line);
   if (match == null) return null;
   final values = _numbers(match.group(2)!);
   if (values.isEmpty) return null;
   final lastValue = values.length > 1 ? values.last : null;
   return (match.group(1)!, values.first, lastValue);
+}
+
+int? _threadtimePid(String line) {
+  final match = RegExp(r'^\d\d-\d\d\s+\d\d:\d\d:\d\d\.\d+\s+(\d+)\s+\d+')
+      .firstMatch(line);
+  return int.tryParse(match?.group(1) ?? '');
 }
 
 List<int> _numbers(String value) {
