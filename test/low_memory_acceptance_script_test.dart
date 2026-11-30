@@ -193,9 +193,8 @@ void main() {
   });
 
   test('samples PSS without invoking the application dump callback', () {
-    final script = File(
-      '.github/scripts/run-low-memory-acceptance.sh',
-    ).readAsStringSync();
+    final script = File('.github/scripts/run-low-memory-acceptance.sh')
+        .readAsStringSync();
 
     expect(
       script,
