@@ -276,15 +276,6 @@ int? _threadtimePid(String line) {
       .firstMatch(line);
   return int.tryParse(match?.group(1) ?? '');
 }
-)
-      .firstMatch(line);
-  if (match == null) return null;
-  final values = _numbers(match.group(2)!);
-  if (values.isEmpty) return null;
-  final lastValue = values.length > 1 ? values.last : null;
-  return (match.group(1)!, values.first, lastValue);
-}
-
 List<int> _numbers(String value) {
   return RegExp(r'\d[\d,]*')
       .allMatches(value)
