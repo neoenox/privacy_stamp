@@ -109,6 +109,13 @@ AcceptanceMemorySample parseDumpsysMeminfo(String text, {int? expectedPid}) {
   return (match.group(1)!, values.first, lastValue);
 }
 
+int? _threadtimePid(String line) {
+  final match = RegExp(
+    r'^\d\d-\d\d\s+\d\d:\d\d:\d\d\.\d+\s+(\d+)\s+\d+',
+  ).firstMatch(line);
+  return int.tryParse(match?.group(1) ?? '');
+}
+
 List<int> _numbers(String value) {
   return RegExp(r'\d[\d,]*')
       .allMatches(value)
@@ -265,11 +272,4 @@ Set<AcceptanceRuntimeEventType> parseRuntimeEvents(
     }
   }
   return Set.unmodifiable(events);
-}
-
-int? _threadtimePid(String line) {
-  final match = RegExp(
-    r'^\d\d-\d\d\s+\d\d:\d\d:\d\d\.\d+\s+(\d+)\s+\d+',
-  ).firstMatch(line);
-  return int.tryParse(match?.group(1) ?? '');
 }
