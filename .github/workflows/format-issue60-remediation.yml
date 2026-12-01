@@ -35,11 +35,11 @@ jobs:
           p = Path('tool/acceptance/android_runtime_evidence.dart')
           text = p.read_text()
           anchor = text.find('return Set.unmodifiable(events);')
-          marker = '\\nint? _threadtimePid(String line) {'
+          marker = 'int? _threadtimePid(String line) {'
           duplicate = text.find(marker, anchor)
           if anchor < 0 or duplicate < 0:
               raise SystemExit('Expected duplicate helper fragment was not found; refusing blind edit.')
-          p.write_text(text[:duplicate].rstrip() + '\\n')
+          p.write_text(text[:duplicate].rstrip() + chr(10))
           PY
           git ls-files -z '*.dart' | xargs -0 dart format
           git rm -- .github/workflows/format-issue60-remediation.yml
